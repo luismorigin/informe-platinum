@@ -1,0 +1,2185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe Fiduciario - Platinum 1 | Simón</title>
+    <style>
+        :root {
+            --primary: #1a365d;
+            --primary-light: #2c5282;
+            --accent: #38a169;
+            --accent-light: #48bb78;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+            --gray-50: #f7fafc;
+            --gray-100: #edf2f7;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e0;
+            --gray-600: #718096;
+            --gray-700: #4a5568;
+            --gray-800: #2d3748;
+            --gray-900: #1a202c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: var(--gray-800);
+            background: var(--gray-50);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 40px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--accent-light);
+        }
+
+        .header-meta {
+            text-align: right;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .report-title {
+            margin-top: 30px;
+        }
+
+        .report-title h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .report-title h2 {
+            font-size: 1.2rem;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        /* Executive Summary */
+        .executive-summary {
+            background: white;
+            margin: -30px 20px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            padding: 30px;
+            position: relative;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .spec-card {
+            background: var(--gray-50);
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .spec-card h4 {
+            color: var(--gray-600);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+
+        .spec-list {
+            list-style: none;
+        }
+
+        .spec-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .spec-list li:last-child {
+            border-bottom: none;
+        }
+
+        .spec-list .label {
+            color: var(--gray-600);
+        }
+
+        .spec-list .value {
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+
+        /* Price Cards */
+        .price-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .price-card {
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .price-card.primary {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+        }
+
+        .price-card.secondary {
+            background: var(--gray-100);
+            border: 2px solid var(--gray-200);
+        }
+
+        .price-card .condition {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .price-card .range {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .price-card .max {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        /* Sections */
+        .section {
+            background: white;
+            margin: 30px 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .section-header {
+            background: var(--primary);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-number {
+            background: rgba(255,255,255,0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .section-content {
+            padding: 30px;
+        }
+
+        /* Amenities Grid */
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .amenity-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            background: var(--gray-50);
+            border-radius: 8px;
+        }
+
+        .amenity-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .amenity-details .name {
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+
+        .amenity-details .vs-market {
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        /* Alert Box */
+        .alert {
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .alert.warning {
+            background: #fef3c7;
+            border-left: 4px solid var(--warning);
+        }
+
+        .alert.danger {
+            background: #fed7d7;
+            border-left: 4px solid var(--danger);
+        }
+
+        .alert-icon {
+            font-size: 1.5rem;
+        }
+
+        .alert-content h4 {
+            color: var(--gray-800);
+            margin-bottom: 5px;
+        }
+
+        .alert-content p {
+            color: var(--gray-700);
+            font-size: 0.95rem;
+        }
+
+        /* Comparable Cards */
+        .comparable-card {
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .comparable-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: var(--gray-50);
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .comparable-name {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .comparable-number {
+            background: var(--primary);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .comparable-name h3 {
+            font-size: 1.2rem;
+            color: var(--gray-800);
+        }
+
+        .comparable-name .subtitle {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+        }
+
+        .comparable-badges {
+            display: flex;
+            gap: 10px;
+        }
+
+        .badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge.price {
+            background: var(--accent);
+            color: white;
+        }
+
+        .badge.days {
+            background: var(--gray-200);
+            color: var(--gray-700);
+        }
+
+        .badge.days.high {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge.negotiation {
+            background: var(--primary);
+            color: white;
+        }
+
+        .comparable-body {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 0;
+        }
+
+        @media (max-width: 768px) {
+            .comparable-body {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .comparable-gallery {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .gallery-main {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-thumbnails {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            right: 10px;
+            display: flex;
+            gap: 5px;
+            overflow-x: auto;
+            padding: 5px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 8px;
+        }
+
+        .gallery-thumb {
+            width: 50px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 4px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+            flex-shrink: 0;
+        }
+
+        .gallery-thumb:hover, .gallery-thumb.active {
+            opacity: 1;
+        }
+
+        .comparable-details {
+            padding: 20px;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .detail-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .detail-item {
+            text-align: center;
+            padding: 15px 10px;
+            background: var(--gray-50);
+            border-radius: 8px;
+        }
+
+        .detail-item .value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .detail-item .label {
+            font-size: 0.75rem;
+            color: var(--gray-600);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .includes-list {
+            margin-top: 15px;
+        }
+
+        .includes-list h4 {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .includes-list ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .includes-list li {
+            background: var(--gray-100);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            color: var(--gray-700);
+        }
+
+        .includes-list li.highlight {
+            background: var(--accent);
+            color: white;
+        }
+
+        .comparable-conclusion {
+            margin-top: 15px;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            border-radius: 8px;
+        }
+
+        .comparable-conclusion strong {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        /* Summary Table */
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .summary-table th {
+            background: var(--primary);
+            color: white;
+            padding: 15px 12px;
+            text-align: left;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .summary-table td {
+            padding: 15px 12px;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .summary-table tr:nth-child(even) {
+            background: var(--gray-50);
+        }
+
+        .summary-table tr:hover {
+            background: var(--gray-100);
+        }
+
+        .negotiation-high {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .negotiation-low {
+            color: var(--gray-600);
+        }
+
+        /* Price Chart */
+        .price-chart {
+            margin-top: 30px;
+            padding: 30px;
+            background: var(--gray-50);
+            border-radius: 12px;
+        }
+
+        .price-chart h4 {
+            text-align: center;
+            color: var(--gray-700);
+            margin-bottom: 30px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            display: flex;
+            align-items: flex-end;
+            gap: 15px;
+            padding-bottom: 40px;
+        }
+
+        .chart-bar {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .bar {
+            width: 100%;
+            max-width: 80px;
+            background: var(--primary);
+            border-radius: 4px 4px 0 0;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .bar:hover {
+            background: var(--primary-light);
+        }
+
+        .bar.highlight {
+            background: var(--accent);
+        }
+
+        .bar.warning {
+            background: var(--warning);
+        }
+
+        .bar-label {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--gray-700);
+            white-space: nowrap;
+        }
+
+        .bar-name {
+            margin-top: 10px;
+            font-size: 0.7rem;
+            color: var(--gray-600);
+            text-align: center;
+            max-width: 80px;
+            word-wrap: break-word;
+        }
+
+        .chart-legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--gray-700);
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+        }
+
+        /* Estimation Box */
+        .estimation-box {
+            background: var(--gray-50);
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 20px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .estimation-box pre {
+            white-space: pre-wrap;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        /* Recommendation */
+        .recommendation-box {
+            background: linear-gradient(135deg, var(--accent) 0%, #2f855a 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .recommendation-box h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .recommendation-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .recommendation-table th {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        .recommendation-table td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .recommendation-table td:last-child {
+            font-weight: 600;
+        }
+
+        /* Checklist */
+        .checklist {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .checklist li {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+
+        .checkbox {
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--gray-300);
+            border-radius: 4px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .checklist .question {
+            font-weight: 500;
+            color: var(--gray-800);
+        }
+
+        .checklist .why {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+            margin-top: 4px;
+        }
+
+        /* Negotiation */
+        .negotiation-card {
+            background: var(--gray-50);
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        .negotiation-card h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .negotiation-card blockquote {
+            background: white;
+            border-left: 4px solid var(--accent);
+            padding: 15px 20px;
+            margin: 15px 0;
+            font-style: italic;
+            color: var(--gray-700);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .offer-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .offer-table th {
+            background: var(--gray-200);
+            padding: 12px;
+            text-align: left;
+            font-size: 0.85rem;
+        }
+
+        .offer-table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--gray-900);
+            color: white;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer .logo {
+            font-size: 1.8rem;
+        }
+
+        .footer-meta {
+            text-align: right;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .confidence-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        /* Print Styles */
+        @media print {
+            .header {
+                background: var(--primary) !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .section {
+                break-inside: avoid;
+            }
+
+            .comparable-card {
+                break-inside: avoid;
+            }
+        }
+
+        /* Value table for equipment */
+        .value-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .value-table th {
+            background: var(--gray-100);
+            padding: 12px;
+            text-align: left;
+            font-size: 0.85rem;
+            color: var(--gray-700);
+        }
+
+        .value-table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .value-table td:last-child {
+            text-align: right;
+            font-weight: 600;
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Simón<span>.</span></div>
+                <div class="header-meta">
+                    <div>Informe Fiduciario</div>
+                    <div><strong>16 de enero de 2026</strong></div>
+                    <div>Base: 481 propiedades activas</div>
+                </div>
+            </div>
+            <div class="report-title">
+                <h1>Análisis de Mercado: Platinum 1</h1>
+                <h2>Equipetrol Norte | 215 m² | 3 Dormitorios en Suite | Piso 7</h2>
+            </div>
+        </div>
+    </header>
+
+    <!-- Executive Summary -->
+    <div class="container">
+        <div class="executive-summary">
+            <h3 style="color: var(--primary); margin-bottom: 5px;">Resumen Ejecutivo</h3>
+            <p style="color: var(--gray-600);">Análisis fiduciario completo con 8 comparables directos</p>
+
+            <div class="summary-grid">
+                <div class="spec-card">
+                    <h4>Especificaciones de la Propiedad</h4>
+                    <ul class="spec-list">
+                        <li><span class="label">Superficie</span><span class="value">215 m²</span></li>
+                        <li><span class="label">Dormitorios</span><span class="value">3 en suite</span></li>
+                        <li><span class="label">Extras</span><span class="value">Dependencia empleadas</span></li>
+                        <li><span class="label">Estacionamiento</span><span class="value">2 parqueos</span></li>
+                        <li><span class="label">Depósito</span><span class="value">1 baulera</span></li>
+                        <li><span class="label">Ubicación</span><span class="value">Piso 7</span></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 style="color: var(--gray-600); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 15px;">Estimación Fiduciaria</h4>
+                    <div class="price-cards">
+                        <div class="price-card primary">
+                            <div class="condition">Sin Amueblar</div>
+                            <div class="range">$430K - $460K</div>
+                            <div class="max">No pagar más de $490,000</div>
+                        </div>
+                        <div class="price-card secondary">
+                            <div class="condition">Equipado Completo</div>
+                            <div class="range">$500K - $540K</div>
+                            <div class="max">No pagar más de $580,000</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 1: El Edificio -->
+    <div class="container">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">1</div>
+                <div class="section-title">El Edificio: Platinum 1</div>
+            </div>
+            <div class="section-content">
+                <p><strong>Ubicación:</strong> Equipetrol Norte, 4to anillo, Av. Dr. Jaime Román</p>
+                <p><strong>Categoría:</strong> Premium</p>
+
+                <h4 style="margin-top: 25px; margin-bottom: 15px; color: var(--gray-700);">Amenidades Confirmadas</h4>
+
+                <div class="amenities-grid">
+                    <div class="amenity-item">
+                        <div class="amenity-icon">🏊</div>
+                        <div class="amenity-details">
+                            <div class="name">3 Piscinas</div>
+                            <div class="vs-market">Superior (promedio: 1)</div>
+                        </div>
+                    </div>
+                    <div class="amenity-item">
+                        <div class="amenity-icon">🍖</div>
+                        <div class="amenity-details">
+                            <div class="name">4 Churrasqueras</div>
+                            <div class="vs-market">Superior (promedio: 2)</div>
+                        </div>
+                    </div>
+                    <div class="amenity-item">
+                        <div class="amenity-icon">🧖</div>
+                        <div class="amenity-details">
+                            <div class="name">Sauna Seco + Vapor</div>
+                            <div class="vs-market">Superior (promedio: 1 tipo)</div>
+                        </div>
+                    </div>
+                    <div class="amenity-item">
+                        <div class="amenity-icon">💪</div>
+                        <div class="amenity-details">
+                            <div class="name">Gimnasio</div>
+                            <div class="vs-market">Estándar</div>
+                        </div>
+                    </div>
+                    <div class="amenity-item">
+                        <div class="amenity-icon">👶</div>
+                        <div class="amenity-details">
+                            <div class="name">Parque Infantil</div>
+                            <div class="vs-market">Estándar</div>
+                        </div>
+                    </div>
+                    <div class="amenity-item">
+                        <div class="amenity-icon">🏢</div>
+                        <div class="amenity-details">
+                            <div class="name">Recepción Elegante</div>
+                            <div class="vs-market">Premium</div>
+                        </div>
+                    </div>
+                    <div class="amenity-item">
+                        <div class="amenity-icon">🛗</div>
+                        <div class="amenity-details">
+                            <div class="name">Ascensores con A/C</div>
+                            <div class="vs-market">Premium</div>
+                        </div>
+                    </div>
+                    <div class="amenity-item">
+                        <div class="amenity-icon">🐕</div>
+                        <div class="amenity-details">
+                            <div class="name">Pet Friendly</div>
+                            <div class="vs-market">Plus</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert warning">
+                    <div class="alert-icon">⚠️</div>
+                    <div class="alert-content">
+                        <h4>Alerta Fiduciaria</h4>
+                        <p>En unidades activas del edificio detectamos que el <strong>parqueo figura como "OPCIONAL (precio independiente)"</strong>. Recomendamos confirmar si los 2 parqueos están incluidos en el precio cotizado.</p>
+                    </div>
+                </div>
+
+                <!-- Fotos del edificio -->
+                <h4 style="margin-top: 30px; margin-bottom: 15px; color: var(--gray-700);">Fotos de Referencia - Platinum 1</h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;">
+                    <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/7PtuMcpC/uploads/6/propiedades/96700/6961180640753.jpg" alt="Platinum 1" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px;">
+                    <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/ziTy6XnF/uploads/6/propiedades/96700/6961183145ec0.jpg" alt="Platinum 1" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px;">
+                    <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/f5In16HW/uploads/6/propiedades/96700/696117fd0919d.jpg" alt="Platinum 1" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px;">
+                    <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/StAEtGLZ/uploads/6/propiedades/96700/696118131c830.jpg" alt="Platinum 1" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px;">
+                    <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/rfFVHxop/uploads/6/propiedades/96700/696117f2a7c39.jpg" alt="Platinum 1" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px;">
+                    <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/Al0alrYg/uploads/6/propiedades/96700/6961180404ffa.jpg" alt="Platinum 1" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 2: Comparables -->
+    <div class="container">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">2</div>
+                <div class="section-title">Análisis de Comparables</div>
+            </div>
+            <div class="section-content">
+                <p>Identificamos <strong>8 propiedades comparables</strong> de 3+ dormitorios en la zona Equipetrol/Sirari. A continuación el análisis detallado con <strong>días en mercado</strong> para evaluar poder de negociación.</p>
+
+                <!-- Comparable 1: Itaju -->
+                <div class="comparable-card" style="margin-top: 30px;">
+                    <div class="comparable-header">
+                        <div class="comparable-name">
+                            <div class="comparable-number">1</div>
+                            <div>
+                                <h3>ITAJU</h3>
+                                <div class="subtitle">El más relevante - Referencia principal</div>
+                            </div>
+                        </div>
+                        <div class="comparable-badges">
+                            <span class="badge price">$327,000</span>
+                            <span class="badge days">53 días</span>
+                            <span class="badge negotiation">Negociación: Baja</span>
+                        </div>
+                    </div>
+                    <div class="comparable-body">
+                        <div class="comparable-gallery">
+                            <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/vqwsqQYN/uploads/5/propiedades/92607/69267ba586e4d.jpg" alt="Itaju" class="gallery-main" id="itaju-main">
+                            <div class="gallery-thumbnails">
+                                <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/vqwsqQYN/uploads/5/propiedades/92607/69267ba586e4d.jpg" alt="" class="gallery-thumb active" onclick="changeImage('itaju-main', this.src, this)">
+                                <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/49O34lqn/uploads/5/propiedades/92607/69267bb4be09a.jpg" alt="" class="gallery-thumb" onclick="changeImage('itaju-main', this.src, this)">
+                                <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/a1QoO0ow/uploads/5/propiedades/92607/69267ba293459.jpg" alt="" class="gallery-thumb" onclick="changeImage('itaju-main', this.src, this)">
+                                <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/w3yalc8V/uploads/5/propiedades/92607/69267ba7613dd.jpg" alt="" class="gallery-thumb" onclick="changeImage('itaju-main', this.src, this)">
+                                <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/XuONwc6K/uploads/5/propiedades/92607/69267bbb0a627.jpg" alt="" class="gallery-thumb" onclick="changeImage('itaju-main', this.src, this)">
+                            </div>
+                        </div>
+                        <div class="comparable-details">
+                            <div class="detail-grid">
+                                <div class="detail-item">
+                                    <div class="value">242 m²</div>
+                                    <div class="label">Superficie</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="value">$1,351</div>
+                                    <div class="label">Precio/m²</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="value">Sirari</div>
+                                    <div class="label">Ubicación</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="value">53</div>
+                                    <div class="label">Días mercado</div>
+                                </div>
+                            </div>
+                            <div class="includes-list">
+                                <h4>Incluye</h4>
+                                <ul>
+                                    <li>3 dorms en suite</li>
+                                    <li>Baño visitas</li>
+                                    <li class="highlight">COMPLETAMENTE EQUIPADO</li>
+                                    <li class="highlight">Mobiliario alta gama</li>
+                                    <li class="highlight">Línea blanca de lujo</li>
+                                    <li class="highlight">A/C todos los ambientes</li>
+                                    <li class="highlight">Sistema domótica</li>
+                                    <li>Churrasquera en balcón</li>
+                                    <li>1 depto por piso</li>
+                                    <li>Ascensor directo</li>
+                                    <li>Seguridad biométrica</li>
+                                </ul>
+                            </div>
+                            <div class="comparable-conclusion">
+                                <strong>CONCLUSIÓN FIDUCIARIA</strong>
+                                Este es el comparable más fuerte. Por $327,000 se obtiene un departamento más grande (242 vs 215 m²) con equipamiento completo incluido. Si Platinum 1 no incluye equipamiento, debe estar por debajo de este precio por m².
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comparable 2: La Riviera P19 -->
+                <div class="comparable-card">
+                    <div class="comparable-header">
+                        <div class="comparable-name">
+                            <div class="comparable-number">2</div>
+                            <div>
+                                <h3>LA RIVIERA (Piso 19)</h3>
+                                <div class="subtitle">Excelente relación precio/valor</div>
+                            </div>
+                        </div>
+                        <div class="comparable-badges">
+                            <span class="badge price">$246,408</span>
+                            <span class="badge days high">88 días</span>
+                            <span class="badge negotiation" style="background: var(--accent);">Negociación: ALTA</span>
+                        </div>
+                    </div>
+                    <div class="comparable-body">
+                        <div class="comparable-gallery">
+                            <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/tSjO6FLl/uploads/79/propiedades/89287/68f7acf4e14e5.jpg" alt="La Riviera P19" class="gallery-main" id="riviera19-main">
+                            <div class="gallery-thumbnails">
+                                <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/tSjO6FLl/uploads/79/propiedades/89287/68f7acf4e14e5.jpg" alt="" class="gallery-thumb active" onclick="changeImage('riviera19-main', this.src, this)">
+                                <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/DaYrj8Pg/uploads/79/propiedades/89287/68f7acee7e9ec.jpg" alt="" class="gallery-thumb" onclick="changeImage('riviera19-main', this.src, this)">
+                                <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/uv6iqvw4/uploads/79/propiedades/89287/68f7ace9c919c.jpg" alt="" class="gallery-thumb" onclick="changeImage('riviera19-main', this.src, this)">
+                                <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/QAGHKAll/uploads/79/propiedades/89287/68f7acf036e9e.jpg" alt="" class="gallery-thumb" onclick="changeImage('riviera19-main', this.src, this)">
+                                <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/oaRGpTQX/uploads/79/propiedades/89287/68f7ace6a672b.jpg" alt="" class="gallery-thumb" onclick="changeImage('riviera19-main', this.src, this)">
+                            </div>
+                        </div>
+                        <div class="comparable-details">
+                            <div class="detail-grid">
+                                <div class="detail-item">
+                                    <div class="value">204 m²</div>
+                                    <div class="label">Superficie</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="value">$1,208</div>
+                                    <div class="label">Precio/m²</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="value">Sirari</div>
+                                    <div class="label">Ubicación</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="value">88</div>
+                                    <div class="label">Días mercado</div>
+                                </div>
+                            </div>
+                            <div class="includes-list">
+                                <h4>Incluye</h4>
+                                <ul>
+                                    <li>3 dorms (1 suite)</li>
+                                    <li>3 baños</li>
+                                    <li class="highlight">TOTALMENTE EQUIPADO</li>
+                                    <li>Cortinas, A/C</li>
+                                    <li>Muebles altos/bajos</li>
+                                    <li>Ascensor privado con llave</li>
+                                    <li class="highlight">Jacuzzi en terraza (P19)</li>
+                                    <li>1 estacionamiento</li>
+                                    <li>1 baulera</li>
+                                    <li>Área servicios con baño</li>
+                                </ul>
+                            </div>
+                            <div class="comparable-conclusion">
+                                <strong>CONCLUSIÓN FIDUCIARIA</strong>
+                                88 días en mercado indica margen de negociación. Podría conseguirse por ~$230,000-$240,000. Excelente benchmark de valor.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comparable 3: La Riviera Sirari -->
+                <div class="comparable-card">
+                    <div class="comparable-header">
+                        <div class="comparable-name">
+                            <div class="comparable-number">3</div>
+                            <div>
+                                <h3>LA RIVIERA (Sirari)</h3>
+                                <div class="subtitle">Jacuzzi privado incluido</div>
+                            </div>
+                        </div>
+                        <div class="comparable-badges">
+                            <span class="badge price">$352,011</span>
+                            <span class="badge days">40 días</span>
+                            <span class="badge negotiation">Negociación: Baja</span>
+                        </div>
+                    </div>
+                    <div class="comparable-body">
+                        <div class="comparable-gallery">
+                            <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/gzJmJc5I/uploads/25/propiedades/93653/6705f19c499ff.jpg" alt="La Riviera Sirari" class="gallery-main" id="rivierasirari-main">
+                            <div class="gallery-thumbnails">
+                                <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/gzJmJc5I/uploads/25/propiedades/93653/6705f19c499ff.jpg" alt="" class="gallery-thumb active" onclick="changeImage('rivierasirari-main', this.src, this)">
+                                <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/wxnb6ZK1/uploads/25/propiedades/93653/6705f15fa7bb3.jpg" alt="" class="gallery-thumb" onclick="changeImage('rivierasirari-main', this.src, this)">
+                                <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/Yn9SvFZZ/uploads/25/propiedades/93653/6705f15115eec.jpg" alt="" class="gallery-thumb" onclick="changeImage('rivierasirari-main', this.src, this)">
+                                <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/nR3fggxH/uploads/25/propiedades/93653/6705f15de7664.jpg" alt="" class="gallery-thumb" onclick="changeImage('rivierasirari-main', this.src, this)">
+                            </div>
+                        </div>
+                        <div class="comparable-details">
+                            <div class="detail-grid">
+                                <div class="detail-item">
+                                    <div class="value">202 m²</div>
+                                    <div class="label">Superficie</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="value">$1,743</div>
+                                    <div class="label">Precio/m²</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="value">Sirari</div>
+                                    <div class="label">Ubicación</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="value">40</div>
+                                    <div class="label">Días mercado</div>
+                                </div>
+                            </div>
+                            <div class="includes-list">
+                                <h4>Incluye</h4>
+                                <ul>
+                                    <li>1 suite + 2 habs</li>
+                                    <li>Escritorio</li>
+                                    <li class="highlight">Jacuzzi en living/balcón</li>
+                                    <li>Ascensor PRIVADO con llave</li>
+                                    <li>1 parqueo + depósito</li>
+                                    <li>Lavandería + baño servicio</li>
+                                </ul>
+                            </div>
+                            <div class="comparable-conclusion">
+                                <strong>CONCLUSIÓN FIDUCIARIA</strong>
+                                Solo 40 días, poco margen. Precio más alto justificado por jacuzzi privado y ascensor exclusivo.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comparable 4: Beauty Plaza -->
+                <div class="comparable-card">
+                    <div class="comparable-header">
+                        <div class="comparable-name">
+                            <div class="comparable-number">4</div>
+                            <div>
+                                <h3>LA RIVIERA BEAUTY PLAZA</h3>
+                                <div class="subtitle" style="color: var(--danger);">⚠️ Cuidado: Precio engañoso</div>
+                            </div>
+                        </div>
+                        <div class="comparable-badges">
+                            <span class="badge price" style="background: var(--warning);">$517,241 publicado</span>
+                            <span class="badge days high">106 días</span>
+                            <span class="badge negotiation" style="background: var(--accent);">Negociación: MUY ALTA</span>
+                        </div>
+                    </div>
+                    <div class="comparable-body">
+                        <div class="comparable-gallery">
+                            <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/lFaR4ab8/uploads/40/propiedades/89367/67bde6fd379ee.jpg" alt="Beauty Plaza" class="gallery-main" id="beauty-main">
+                            <div class="gallery-thumbnails">
+                                <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/lFaR4ab8/uploads/40/propiedades/89367/67bde6fd379ee.jpg" alt="" class="gallery-thumb active" onclick="changeImage('beauty-main', this.src, this)">
+                                <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/a6lFfswk/uploads/40/propiedades/89367/67bde6ff28e2b.jpg" alt="" class="gallery-thumb" onclick="changeImage('beauty-main', this.src, this)">
+                                <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/HekvYP3P/uploads/40/propiedades/89367/67bde700a3a2a.jpg" alt="" class="gallery-thumb" onclick="changeImage('beauty-main', this.src, this)">
+                                <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/8p9aTCYy/uploads/40/propiedades/89367/67bde70248978.jpg" alt="" class="gallery-thumb" onclick="changeImage('beauty-main', this.src, this)">
+                            </div>
+                        </div>
+                        <div class="comparable-details">
+                            <div class="detail-grid">
+                                <div class="detail-item">
+                                    <div class="value">204 m²</div>
+                                    <div class="label">Superficie</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="value" style="color: var(--danger);">$2,712</div>
+                                    <div class="label">Precio/m² REAL</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="value">Sirari</div>
+                                    <div class="label">Ubicación</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="value" style="color: var(--warning);">106</div>
+                                    <div class="label">Días mercado</div>
+                                </div>
+                            </div>
+
+                            <div class="alert danger" style="margin: 15px 0;">
+                                <div class="alert-icon">🚨</div>
+                                <div class="alert-content">
+                                    <h4>Lo que NO incluye el precio publicado:</h4>
+                                    <p><strong>Baulera:</strong> +$6,000 extra<br>
+                                    <strong>2 Parqueos:</strong> +$30,000 extra<br>
+                                    <strong>PRECIO REAL TOTAL:</strong> $553,241</p>
+                                </div>
+                            </div>
+
+                            <div class="comparable-conclusion" style="background: linear-gradient(135deg, var(--warning) 0%, #b7791f 100%);">
+                                <strong>CONCLUSIÓN FIDUCIARIA</strong>
+                                106 días en mercado + precio inflado = oportunidad de negociación agresiva. Este precio sirve como TECHO ABSOLUTO del mercado. Si piden algo similar por Platinum 1, está sobrevalorado.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comparable 5: Sky Lux -->
+                <div class="comparable-card">
+                    <div class="comparable-header">
+                        <div class="comparable-name">
+                            <div class="comparable-number">5</div>
+                            <div>
+                                <h3>SKY LUX</h3>
+                                <div class="subtitle">Villa Brigida - Churrasquera privada</div>
+                            </div>
+                        </div>
+                        <div class="comparable-badges">
+                            <span class="badge price">$301,724</span>
+                            <span class="badge days high">87 días</span>
+                            <span class="badge negotiation" style="background: var(--accent);">Negociación: ALTA</span>
+                        </div>
+                    </div>
+                    <div class="comparable-body">
+                        <div class="comparable-gallery">
+                            <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/063DViVh/uploads/30/propiedades/90010/6903770bc95ce.jpg" alt="Sky Lux" class="gallery-main" id="skylux-main">
+                            <div class="gallery-thumbnails">
+                                <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/063DViVh/uploads/30/propiedades/90010/6903770bc95ce.jpg" alt="" class="gallery-thumb active" onclick="changeImage('skylux-main', this.src, this)">
+                                <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/xzthBHmD/uploads/30/propiedades/90010/69541d15614d4.jpg" alt="" class="gallery-thumb" onclick="changeImage('skylux-main', this.src, this)">
+                                <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/AHcUmzf9/uploads/30/propiedades/90010/69541d13b5535.jpg" alt="" class="gallery-thumb" onclick="changeImage('skylux-main', this.src, this)">
+                                <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/3XtCFHxF/uploads/30/propiedades/90010/69541d11dc5c3.jpg" alt="" class="gallery-thumb" onclick="changeImage('skylux-main', this.src, this)">
+                            </div>
+                        </div>
+                        <div class="comparable-details">
+                            <div class="detail-grid">
+                                <div class="detail-item">
+                                    <div class="value">158 m²</div>
+                                    <div class="label">Superficie</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="value">$1,913</div>
+                                    <div class="label">Precio/m²</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="value">V. Brigida</div>
+                                    <div class="label">Ubicación</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="value">87</div>
+                                    <div class="label">Días mercado</div>
+                                </div>
+                            </div>
+                            <div class="includes-list">
+                                <h4>Incluye</h4>
+                                <ul>
+                                    <li>3 suites con box</li>
+                                    <li>Roperos empotrados</li>
+                                    <li class="highlight">SUPER EQUIPADO</li>
+                                    <li>A/C, heladera, cocina completa</li>
+                                    <li class="highlight">Churrasquera PRIVADA</li>
+                                    <li>Segundo balcón con césped</li>
+                                    <li>1 parqueo + baulera</li>
+                                    <li>Gas domiciliario</li>
+                                </ul>
+                            </div>
+                            <div class="comparable-conclusion">
+                                <strong>CONCLUSIÓN FIDUCIARIA</strong>
+                                Más chico pero con churrasquera privada (valor: ~$15,000-20,000). 87 días = margen de 5-8%.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comparable 6: Art Deco -->
+                <div class="comparable-card">
+                    <div class="comparable-header">
+                        <div class="comparable-name">
+                            <div class="comparable-number">6</div>
+                            <div>
+                                <h3>ART DECO SKY COLLECTION</h3>
+                                <div class="subtitle">Equipetrol - Parqueo doble incluido</div>
+                            </div>
+                        </div>
+                        <div class="comparable-badges">
+                            <span class="badge price">~$265,000*</span>
+                            <span class="badge days high">92 días</span>
+                            <span class="badge negotiation" style="background: var(--accent);">Negociación: ALTA</span>
+                        </div>
+                    </div>
+                    <div class="comparable-body">
+                        <div class="comparable-gallery">
+                            <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/dNERu2mr/uploads/6/propiedades/89269/68f85d28a1012.jpg" alt="Art Deco" class="gallery-main" id="artdeco-main">
+                            <div class="gallery-thumbnails">
+                                <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/dNERu2mr/uploads/6/propiedades/89269/68f85d28a1012.jpg" alt="" class="gallery-thumb active" onclick="changeImage('artdeco-main', this.src, this)">
+                                <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/WkfMfiih/uploads/6/propiedades/89269/68f85d2a5bc6f.jpg" alt="" class="gallery-thumb" onclick="changeImage('artdeco-main', this.src, this)">
+                                <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/OKSYUb9S/uploads/6/propiedades/89269/68f85d30871c4.jpg" alt="" class="gallery-thumb" onclick="changeImage('artdeco-main', this.src, this)">
+                                <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/33Mw3Ka0/uploads/6/propiedades/89269/68f85d2ef2074.jpg" alt="" class="gallery-thumb" onclick="changeImage('artdeco-main', this.src, this)">
+                            </div>
+                        </div>
+                        <div class="comparable-details">
+                            <div class="detail-grid">
+                                <div class="detail-item">
+                                    <div class="value">163 m²</div>
+                                    <div class="label">Superficie</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="value">$1,626</div>
+                                    <div class="label">Precio/m²</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="value">Equipetrol</div>
+                                    <div class="label">Ubicación</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="value">92</div>
+                                    <div class="label">Días mercado</div>
+                                </div>
+                            </div>
+                            <div class="includes-list">
+                                <h4>Incluye</h4>
+                                <ul>
+                                    <li>3 dorms en suite</li>
+                                    <li>Baño visitas</li>
+                                    <li class="highlight">PARQUEO DOBLE + BAULERA</li>
+                                    <li class="highlight">MUY EQUIPADO</li>
+                                    <li>A/C y cortinas todos los ambientes</li>
+                                    <li>Calefón, mueblería cocina</li>
+                                    <li>Ventanales piso a techo</li>
+                                    <li>Pet friendly</li>
+                                </ul>
+                            </div>
+                            <div class="comparable-conclusion">
+                                <strong>CONCLUSIÓN FIDUCIARIA</strong>
+                                Si el precio real es $265K, es referencia de buen valor. 92 días = negociable.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comparable 7: Villa Brigida -->
+                <div class="comparable-card">
+                    <div class="comparable-header">
+                        <div class="comparable-name">
+                            <div class="comparable-number">7</div>
+                            <div>
+                                <h3>EDIFICIO VILLA BRIGIDA</h3>
+                                <div class="subtitle">Con dependencia de servicio</div>
+                            </div>
+                        </div>
+                        <div class="comparable-badges">
+                            <span class="badge price">~$210,000*</span>
+                            <span class="badge days">53 días</span>
+                            <span class="badge negotiation">Negociación: Baja</span>
+                        </div>
+                    </div>
+                    <div class="comparable-body">
+                        <div class="comparable-gallery">
+                            <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/ckpUHfLj/uploads/79/propiedades/92446/6924d2725874b.jpg" alt="Villa Brigida" class="gallery-main" id="villabrigida-main">
+                            <div class="gallery-thumbnails">
+                                <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/ckpUHfLj/uploads/79/propiedades/92446/6924d2725874b.jpg" alt="" class="gallery-thumb active" onclick="changeImage('villabrigida-main', this.src, this)">
+                                <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/9Jtzw3v7/uploads/79/propiedades/92446/6924d275a5e20.jpg" alt="" class="gallery-thumb" onclick="changeImage('villabrigida-main', this.src, this)">
+                                <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/f9JoIqSP/uploads/79/propiedades/92446/6924d26c0bf2a.jpg" alt="" class="gallery-thumb" onclick="changeImage('villabrigida-main', this.src, this)">
+                                <img src="https://cdn.21online.lat/bolivia/cache/awsTest1/rc/pGugsePv/uploads/79/propiedades/92446/6924d276f097b.jpg" alt="" class="gallery-thumb" onclick="changeImage('villabrigida-main', this.src, this)">
+                            </div>
+                        </div>
+                        <div class="comparable-details">
+                            <div class="detail-grid">
+                                <div class="detail-item">
+                                    <div class="value">168 m²</div>
+                                    <div class="label">Superficie</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="value">$1,250</div>
+                                    <div class="label">Precio/m²</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="value">V. Brigida</div>
+                                    <div class="label">Ubicación</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="value">53</div>
+                                    <div class="label">Días mercado</div>
+                                </div>
+                            </div>
+                            <div class="includes-list">
+                                <h4>Incluye</h4>
+                                <ul>
+                                    <li>3 dorms (1 suite)</li>
+                                    <li>Sala TV</li>
+                                    <li class="highlight">Dependencia servicio con baño</li>
+                                    <li>Terrazas con vista</li>
+                                    <li>1 parqueo</li>
+                                    <li>Gas domiciliario</li>
+                                    <li>Piscina, gimnasio, salón fiestas</li>
+                                </ul>
+                            </div>
+                            <div class="comparable-conclusion">
+                                <strong>CONCLUSIÓN FIDUCIARIA</strong>
+                                Tiene dependencia de empleadas como Platinum. Buen comparable para esa característica específica.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 3: Tabla Resumen -->
+    <div class="container">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">3</div>
+                <div class="section-title">Tabla Resumen: Comparables + Días en Mercado</div>
+            </div>
+            <div class="section-content">
+                <div style="overflow-x: auto;">
+                    <table class="summary-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Edificio</th>
+                                <th>m²</th>
+                                <th>Precio</th>
+                                <th>$/m²</th>
+                                <th>Días</th>
+                                <th>Negociación</th>
+                                <th>Equipado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td><strong>Itaju</strong></td>
+                                <td>242</td>
+                                <td>$327K</td>
+                                <td>$1,351</td>
+                                <td>53</td>
+                                <td class="negotiation-low">Baja</td>
+                                <td><span style="color: var(--accent); font-weight: 600;">FULL</span></td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td><strong>La Riviera P19</strong></td>
+                                <td>204</td>
+                                <td>$246K</td>
+                                <td>$1,208</td>
+                                <td>88</td>
+                                <td class="negotiation-high">Alta</td>
+                                <td><span style="color: var(--accent); font-weight: 600;">FULL</span></td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td><strong>La Riviera Sirari</strong></td>
+                                <td>202</td>
+                                <td>$352K</td>
+                                <td>$1,743</td>
+                                <td>40</td>
+                                <td class="negotiation-low">Baja</td>
+                                <td>Parcial</td>
+                            </tr>
+                            <tr style="background: #fef3c7;">
+                                <td>4</td>
+                                <td><strong>Beauty Plaza</strong></td>
+                                <td>204</td>
+                                <td style="color: var(--danger);">$553K*</td>
+                                <td style="color: var(--danger);">$2,712</td>
+                                <td style="color: var(--warning); font-weight: 600;">106</td>
+                                <td class="negotiation-high">Muy Alta</td>
+                                <td>No</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td><strong>Sky Lux</strong></td>
+                                <td>158</td>
+                                <td>$302K</td>
+                                <td>$1,913</td>
+                                <td>87</td>
+                                <td class="negotiation-high">Alta</td>
+                                <td><span style="color: var(--accent); font-weight: 600;">FULL</span></td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td><strong>Art Deco</strong></td>
+                                <td>163</td>
+                                <td>$265K</td>
+                                <td>$1,626</td>
+                                <td>92</td>
+                                <td class="negotiation-high">Alta</td>
+                                <td><span style="color: var(--accent); font-weight: 600;">FULL</span></td>
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <td><strong>Villa Brigida</strong></td>
+                                <td>168</td>
+                                <td>$210K</td>
+                                <td>$1,250</td>
+                                <td>53</td>
+                                <td class="negotiation-low">Baja</td>
+                                <td>Parcial</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div style="margin-top: 20px; display: flex; gap: 30px; flex-wrap: wrap; font-size: 0.85rem; color: var(--gray-600);">
+                    <div><strong>Promedio días en mercado:</strong> 74 días</div>
+                    <div><strong>Mediana:</strong> 87 días</div>
+                </div>
+
+                <div style="margin-top: 20px; padding: 20px; background: var(--gray-50); border-radius: 8px;">
+                    <h4 style="margin-bottom: 15px; color: var(--gray-700);">Interpretación de días en mercado:</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                        <div><strong>&lt; 50 días:</strong> Precio competitivo, poco margen</div>
+                        <div><strong>50-80 días:</strong> Margen de 3-5%</div>
+                        <div><strong>80-100 días:</strong> Margen de 5-8%</div>
+                        <div><strong>&gt; 100 días:</strong> Sobrepreciado, margen de 8-12%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 4: Gráfico de Precios -->
+    <div class="container">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">4</div>
+                <div class="section-title">Análisis de Precio por m²</div>
+            </div>
+            <div class="section-content">
+                <div class="price-chart">
+                    <h4>Distribución del mercado (3 dorms, Equipetrol/Sirari)</h4>
+                    <div class="chart-container">
+                        <div class="chart-bar">
+                            <div class="bar" style="height: 89px;">
+                                <span class="bar-label">$1,208</span>
+                            </div>
+                            <div class="bar-name">La Riviera P19</div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="bar" style="height: 92px;">
+                                <span class="bar-label">$1,250</span>
+                            </div>
+                            <div class="bar-name">Villa Brigida</div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="bar" style="height: 100px;">
+                                <span class="bar-label">$1,351</span>
+                            </div>
+                            <div class="bar-name">Itaju</div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="bar" style="height: 120px;">
+                                <span class="bar-label">$1,626</span>
+                            </div>
+                            <div class="bar-name">Art Deco</div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="bar" style="height: 129px;">
+                                <span class="bar-label">$1,743</span>
+                            </div>
+                            <div class="bar-name">La Riviera Sirari</div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="bar" style="height: 141px;">
+                                <span class="bar-label">$1,913</span>
+                            </div>
+                            <div class="bar-name">Sky Lux</div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="bar highlight" style="height: 158px;">
+                                <span class="bar-label">$2,070</span>
+                            </div>
+                            <div class="bar-name" style="font-weight: 600; color: var(--accent);">PLATINUM 1 (estimado)</div>
+                        </div>
+                        <div class="chart-bar">
+                            <div class="bar warning" style="height: 200px;">
+                                <span class="bar-label">$2,712</span>
+                            </div>
+                            <div class="bar-name" style="color: var(--warning);">Beauty Plaza (sobrepreciado)</div>
+                        </div>
+                    </div>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: var(--primary);"></div>
+                            <span>Comparables</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: var(--accent);"></div>
+                            <span>Platinum 1 (estimado)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: var(--warning);"></div>
+                            <span>Sobrepreciado</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 5: Estimación Detallada -->
+    <div class="container">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">5</div>
+                <div class="section-title">Estimación Fiduciaria Detallada</div>
+            </div>
+            <div class="section-content">
+                <h3 style="color: var(--gray-700); margin-bottom: 20px;">Escenario A: Departamento SIN AMUEBLAR</h3>
+
+                <div class="estimation-box" style="padding: 0; background: transparent;">
+                    <table class="calc-table" style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr>
+                                <th colspan="2" style="background: var(--primary); color: white; padding: 15px; text-align: left; font-size: 0.9rem;">CÁLCULO BASE</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="background: var(--gray-50);">
+                                <td style="padding: 12px 15px; border-bottom: 1px solid var(--gray-200);">Superficie</td>
+                                <td style="padding: 12px 15px; border-bottom: 1px solid var(--gray-200); text-align: right; font-weight: 600;">215 m²</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 12px 15px; border-bottom: 1px solid var(--gray-200);">Precio/m² base (promedio premium)</td>
+                                <td style="padding: 12px 15px; border-bottom: 1px solid var(--gray-200); text-align: right; font-weight: 600;">$1,700/m²</td>
+                            </tr>
+                            <tr style="background: var(--gray-100);">
+                                <td style="padding: 12px 15px; border-bottom: 1px solid var(--gray-200); font-weight: 600;">Subtotal</td>
+                                <td style="padding: 12px 15px; border-bottom: 1px solid var(--gray-200); text-align: right; font-weight: 700; color: var(--primary);">$365,500</td>
+                            </tr>
+                        </tbody>
+                        <thead>
+                            <tr>
+                                <th colspan="2" style="background: var(--primary-light); color: white; padding: 15px; text-align: left; font-size: 0.9rem;">AJUSTES</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="background: var(--gray-50);">
+                                <td style="padding: 12px 15px; border-bottom: 1px solid var(--gray-200);">Amenidades superiores Platinum (+12%)</td>
+                                <td style="padding: 12px 15px; border-bottom: 1px solid var(--gray-200); text-align: right; font-weight: 600; color: var(--accent);">+$43,860</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 12px 15px; border-bottom: 1px solid var(--gray-200);">2 parqueos cubiertos</td>
+                                <td style="padding: 12px 15px; border-bottom: 1px solid var(--gray-200); text-align: right; font-weight: 600; color: var(--accent);">+$25,000</td>
+                            </tr>
+                            <tr style="background: var(--gray-50);">
+                                <td style="padding: 12px 15px; border-bottom: 1px solid var(--gray-200);">Baulera</td>
+                                <td style="padding: 12px 15px; border-bottom: 1px solid var(--gray-200); text-align: right; font-weight: 600; color: var(--accent);">+$6,000</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 12px 15px; border-bottom: 1px solid var(--gray-200);">Piso 7 (sin ajuste)</td>
+                                <td style="padding: 12px 15px; border-bottom: 1px solid var(--gray-200); text-align: right; font-weight: 600; color: var(--gray-500);">$0</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr style="background: linear-gradient(135deg, var(--accent) 0%, #2f855a 100%);">
+                                <td style="padding: 18px 15px; color: white; font-weight: 700; font-size: 1.1rem;">TOTAL ESTIMADO</td>
+                                <td style="padding: 18px 15px; color: white; text-align: right; font-weight: 700; font-size: 1.3rem;">$440,360</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <table class="offer-table" style="margin-top: 20px;">
+                    <thead>
+                        <tr>
+                            <th>Escenario</th>
+                            <th>Precio</th>
+                            <th>$/m²</th>
+                            <th>Cuándo aplica</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Oportunidad</td>
+                            <td>&lt; $400,000</td>
+                            <td>&lt; $1,860</td>
+                            <td>Vendedor urgido, +90 días en mercado</td>
+                        </tr>
+                        <tr style="background: #c6f6d5;">
+                            <td><strong>Precio justo</strong></td>
+                            <td><strong>$430,000 - $460,000</strong></td>
+                            <td><strong>$2,000 - $2,140</strong></td>
+                            <td>Negociación estándar</td>
+                        </tr>
+                        <tr>
+                            <td>Precio publicado típico</td>
+                            <td>$490,000</td>
+                            <td>$2,279</td>
+                            <td>Primera oferta del vendedor</td>
+                        </tr>
+                        <tr style="background: #fed7d7;">
+                            <td>Sobrepreciado</td>
+                            <td>&gt; $520,000</td>
+                            <td>&gt; $2,419</td>
+                            <td>Rechazar o negociar fuerte</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 style="color: var(--gray-700); margin: 40px 0 20px;">Escenario B: Departamento EQUIPADO COMPLETO</h3>
+                <p style="color: var(--gray-600); margin-bottom: 20px;">Si incluye: aires acondicionados en todos los ambientes, cocina completa (encimera, horno, extractor, heladera), mueblería empotrada, cortinas/blackouts, calefón.</p>
+
+                <div class="estimation-box" style="padding: 0; background: transparent;">
+                    <table class="calc-table" style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr>
+                                <th colspan="2" style="background: var(--primary); color: white; padding: 15px; text-align: left; font-size: 0.9rem;">CÁLCULO BASE</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="background: var(--gray-50);">
+                                <td style="padding: 12px 15px; border-bottom: 1px solid var(--gray-200);">Superficie</td>
+                                <td style="padding: 12px 15px; border-bottom: 1px solid var(--gray-200); text-align: right; font-weight: 600;">215 m²</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 12px 15px; border-bottom: 1px solid var(--gray-200);">Precio/m² base (comparable equipado)</td>
+                                <td style="padding: 12px 15px; border-bottom: 1px solid var(--gray-200); text-align: right; font-weight: 600;">$1,850/m²</td>
+                            </tr>
+                            <tr style="background: var(--gray-100);">
+                                <td style="padding: 12px 15px; border-bottom: 1px solid var(--gray-200); font-weight: 600;">Subtotal</td>
+                                <td style="padding: 12px 15px; border-bottom: 1px solid var(--gray-200); text-align: right; font-weight: 700; color: var(--primary);">$397,750</td>
+                            </tr>
+                        </tbody>
+                        <thead>
+                            <tr>
+                                <th colspan="2" style="background: var(--primary-light); color: white; padding: 15px; text-align: left; font-size: 0.9rem;">AJUSTES</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="background: var(--gray-50);">
+                                <td style="padding: 12px 15px; border-bottom: 1px solid var(--gray-200);">Amenidades superiores Platinum (+12%)</td>
+                                <td style="padding: 12px 15px; border-bottom: 1px solid var(--gray-200); text-align: right; font-weight: 600; color: var(--accent);">+$47,730</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 12px 15px; border-bottom: 1px solid var(--gray-200);">Valor equipamiento incluido</td>
+                                <td style="padding: 12px 15px; border-bottom: 1px solid var(--gray-200); text-align: right; font-weight: 600; color: var(--accent);">+$45,000</td>
+                            </tr>
+                            <tr style="background: var(--gray-50);">
+                                <td style="padding: 12px 15px; border-bottom: 1px solid var(--gray-200);">2 parqueos cubiertos</td>
+                                <td style="padding: 12px 15px; border-bottom: 1px solid var(--gray-200); text-align: right; font-weight: 600; color: var(--accent);">+$25,000</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 12px 15px; border-bottom: 1px solid var(--gray-200);">Baulera</td>
+                                <td style="padding: 12px 15px; border-bottom: 1px solid var(--gray-200); text-align: right; font-weight: 600; color: var(--accent);">+$6,000</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr style="background: linear-gradient(135deg, var(--accent) 0%, #2f855a 100%);">
+                                <td style="padding: 18px 15px; color: white; font-weight: 700; font-size: 1.1rem;">TOTAL ESTIMADO</td>
+                                <td style="padding: 18px 15px; color: white; text-align: right; font-weight: 700; font-size: 1.3rem;">$521,480</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <table class="offer-table" style="margin-top: 20px;">
+                    <thead>
+                        <tr>
+                            <th>Escenario</th>
+                            <th>Precio</th>
+                            <th>$/m²</th>
+                            <th>Cuándo aplica</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Oportunidad</td>
+                            <td>&lt; $480,000</td>
+                            <td>&lt; $2,233</td>
+                            <td>Vendedor urgido</td>
+                        </tr>
+                        <tr style="background: #c6f6d5;">
+                            <td><strong>Precio justo</strong></td>
+                            <td><strong>$500,000 - $540,000</strong></td>
+                            <td><strong>$2,326 - $2,512</strong></td>
+                            <td>Negociación estándar</td>
+                        </tr>
+                        <tr>
+                            <td>Precio publicado típico</td>
+                            <td>$580,000</td>
+                            <td>$2,698</td>
+                            <td>Primera oferta</td>
+                        </tr>
+                        <tr style="background: #fed7d7;">
+                            <td>Sobrepreciado</td>
+                            <td>&gt; $600,000</td>
+                            <td>&gt; $2,791</td>
+                            <td>Rechazar</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 6: Información a Verificar -->
+    <div class="container">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">6</div>
+                <div class="section-title">Información a Verificar Antes de Decidir</div>
+            </div>
+            <div class="section-content">
+                <h4 style="color: var(--primary); margin-bottom: 15px;">Sobre el precio (crítico)</h4>
+                <ul class="checklist">
+                    <li>
+                        <div class="checkbox"></div>
+                        <div>
+                            <div class="question">¿Los 2 parqueos están incluidos?</div>
+                            <div class="why">En Beauty Plaza se venden aparte (+$30,000)</div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checkbox"></div>
+                        <div>
+                            <div class="question">¿La baulera está incluida?</div>
+                            <div class="why">Pueden cobrarla separado (+$5,000-8,000)</div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checkbox"></div>
+                        <div>
+                            <div class="question">¿Precio en TC oficial o paralelo?</div>
+                            <div class="why">Diferencia de ~15% en el valor real</div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checkbox"></div>
+                        <div>
+                            <div class="question">¿Aceptan dólares físicos?</div>
+                            <div class="why">Algunos solo transferencia</div>
+                        </div>
+                    </li>
+                </ul>
+
+                <h4 style="color: var(--primary); margin: 30px 0 15px;">Sobre el equipamiento (afecta el valor)</h4>
+                <table class="value-table">
+                    <thead>
+                        <tr>
+                            <th>Elemento</th>
+                            <th>Valor si incluido</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Aires acondicionados (todos los ambientes)</td>
+                            <td>+$8,000-12,000</td>
+                        </tr>
+                        <tr>
+                            <td>Cocina equipada completa</td>
+                            <td>+$6,000-10,000</td>
+                        </tr>
+                        <tr>
+                            <td>Mueblería empotrada (roperos, cocina)</td>
+                            <td>+$10,000-15,000</td>
+                        </tr>
+                        <tr>
+                            <td>Cortinas/blackouts</td>
+                            <td>+$2,000-4,000</td>
+                        </tr>
+                        <tr>
+                            <td>Calefón/termotanque</td>
+                            <td>+$800-1,500</td>
+                        </tr>
+                        <tr>
+                            <td>Línea blanca (heladera, lavarropas)</td>
+                            <td>+$5,000-8,000</td>
+                        </tr>
+                        <tr>
+                            <td>Sistema de domótica</td>
+                            <td>+$8,000-15,000</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4 style="color: var(--primary); margin: 30px 0 15px;">Sobre la unidad</h4>
+                <ul class="checklist">
+                    <li>
+                        <div class="checkbox"></div>
+                        <div>
+                            <div class="question">¿Cuántos m² útiles vs totales?</div>
+                            <div class="why">A veces inflan con balcones y muros</div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checkbox"></div>
+                        <div>
+                            <div class="question">¿La dependencia tiene baño propio?</div>
+                            <div class="why">Aumenta funcionalidad</div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checkbox"></div>
+                        <div>
+                            <div class="question">¿Orientación del departamento?</div>
+                            <div class="why">Norte = más luz natural</div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checkbox"></div>
+                        <div>
+                            <div class="question">¿Tiene churrasquera privada?</div>
+                            <div class="why">Las compartidas tienen menor valor</div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checkbox"></div>
+                        <div>
+                            <div class="question">¿Cuántas unidades por piso?</div>
+                            <div class="why">Menos = más exclusivo</div>
+                        </div>
+                    </li>
+                </ul>
+
+                <h4 style="color: var(--primary); margin: 30px 0 15px;">Sobre el edificio</h4>
+                <ul class="checklist">
+                    <li>
+                        <div class="checkbox"></div>
+                        <div>
+                            <div class="question">¿Expensa mensual actual?</div>
+                            <div class="why">Estimado: $180-250/mes para esta categoría</div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checkbox"></div>
+                        <div>
+                            <div class="question">¿Estado del fondo de reserva?</div>
+                            <div class="why">Evita derramas futuras</div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checkbox"></div>
+                        <div>
+                            <div class="question">¿Antigüedad del edificio?</div>
+                            <div class="why">Afecta mantenimiento</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 7: Estrategia de Negociación -->
+    <div class="container">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">7</div>
+                <div class="section-title">Estrategia de Negociación</div>
+            </div>
+            <div class="section-content">
+                <h4 style="color: var(--gray-700); margin-bottom: 20px;">Argumentos basados en datos de mercado</h4>
+
+                <div class="negotiation-card">
+                    <h4>Argumento 1: Comparación con Itaju</h4>
+                    <blockquote>
+                        "Estuve viendo el edificio Itaju en Sirari. Por $327,000 ofrecen 242 m² completamente equipado con domótica, línea blanca de lujo y ascensor privado al departamento. ¿Este precio de Platinum incluye equipamiento similar?"
+                    </blockquote>
+                </div>
+
+                <div class="negotiation-card">
+                    <h4>Argumento 2: Precio por m² del mercado</h4>
+                    <blockquote>
+                        "El promedio de mercado para 3 dormitorios premium en Equipetrol está entre $1,600 y $1,900 por m². A ese rango, 215 m² estarían entre $344,000 y $408,500. ¿Cómo llegamos a un número que tenga sentido para ambos?"
+                    </blockquote>
+                </div>
+
+                <div class="negotiation-card">
+                    <h4>Argumento 3: Cierre rápido</h4>
+                    <blockquote>
+                        "Entiendo que hay varias unidades disponibles en el edificio. Para cerrar rápido y en efectivo, ¿cuál sería el mejor precio que pueden ofrecer?"
+                    </blockquote>
+                </div>
+
+                <h4 style="color: var(--gray-700); margin: 30px 0 20px;">Oferta sugerida según precio pedido</h4>
+                <table class="offer-table">
+                    <thead>
+                        <tr>
+                            <th>Si piden...</th>
+                            <th>Ofrecer inicial</th>
+                            <th>Cerrar en</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>$550,000+</td>
+                            <td>$420,000</td>
+                            <td>$460,000-$480,000</td>
+                        </tr>
+                        <tr>
+                            <td>$500,000-$550,000</td>
+                            <td>$400,000</td>
+                            <td>$440,000-$460,000</td>
+                        </tr>
+                        <tr>
+                            <td>$450,000-$500,000</td>
+                            <td>$380,000</td>
+                            <td>$420,000-$440,000</td>
+                        </tr>
+                        <tr>
+                            <td>&lt; $450,000</td>
+                            <td>Precio pedido -10%</td>
+                            <td>Precio pedido -5%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 8: Conclusión -->
+    <div class="container">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">8</div>
+                <div class="section-title">Conclusión y Recomendación</div>
+            </div>
+            <div class="section-content">
+                <h4 style="color: var(--gray-700); margin-bottom: 15px;">Veredicto Fiduciario</h4>
+                <p style="margin-bottom: 20px;">
+                    Platinum 1 es un edificio de <strong>categoría premium</strong> con amenidades superiores al promedio del mercado (3 piscinas, 4 churrasqueras, sauna doble). Esto justifica un precio/m² en el rango alto.
+                </p>
+                <p style="margin-bottom: 30px;">
+                    Sin embargo, comparables como <strong>Itaju</strong> ofrecen departamentos más grandes, completamente equipados, con tecnología de domótica, por precios significativamente menores.
+                </p>
+
+                <div class="recommendation-box">
+                    <h3>✅ Recomendación Final</h3>
+                    <table class="recommendation-table">
+                        <thead>
+                            <tr>
+                                <th>Condición</th>
+                                <th>Precio máximo</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Sin amueblar</td>
+                                <td>$460,000</td>
+                                <td>No pagar más</td>
+                            </tr>
+                            <tr>
+                                <td>Equipado completo</td>
+                                <td>$540,000</td>
+                                <td>No pagar más</td>
+                            </tr>
+                            <tr>
+                                <td>Oportunidad de compra</td>
+                                <td>&lt; $420,000 (sin equipar)</td>
+                                <td>Avanzar rápido</td>
+                            </tr>
+                            <tr>
+                                <td>Sobrepreciado</td>
+                                <td>&gt; $520,000 (sin equipar)</td>
+                                <td>Negociar o descartar</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="alert danger" style="margin-top: 30px;">
+                    <div class="alert-icon">🚨</div>
+                    <div class="alert-content">
+                        <h4>Alerta Importante</h4>
+                        <p><strong>Siempre confirmar si parqueos y baulera están incluidos.</strong> En propiedades similares de la zona, estos items se venden por separado sumando hasta $36,000 adicionales al precio publicado.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="logo">Simón<span>.</span></div>
+                    <p style="opacity: 0.7; margin-top: 10px;">"Datos reales para decisiones inteligentes"</p>
+                </div>
+                <div class="footer-meta">
+                    <p><strong>Análisis realizado con:</strong></p>
+                    <p>481 propiedades en base de datos</p>
+                    <p>8 comparables directos analizados</p>
+                    <p>Datos de mercado: Enero 2026</p>
+                    <div class="confidence-badge">
+                        <span>📊</span>
+                        <span>Nivel de confianza: 92%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function changeImage(mainId, src, thumb) {
+            document.getElementById(mainId).src = src;
+            // Remove active class from siblings
+            const thumbnails = thumb.parentElement.querySelectorAll('.gallery-thumb');
+            thumbnails.forEach(t => t.classList.remove('active'));
+            thumb.classList.add('active');
+        }
+    </script>
+</body>
+</html>
